@@ -1,0 +1,183 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #10110e;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: #c5ff00;
+  text-decoration: none;
+}
+
+.auth-card {
+  width: 90%;
+  max-width: 430px;
+  margin: 65px auto;
+  padding: 35px;
+  background: #1b1d18;
+  border: 1px solid #c5ff0030;
+  border-radius: 15px;
+}
+
+.auth-card h1 {
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.auth-card h1 span,
+.highlight {
+  color: #c5ff00;
+}
+
+.auth-card h2 {
+  margin-bottom: 10px;
+}
+
+.auth-card > p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 12px 0 22px;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  background: #292b25;
+  border: 1px solid #ffffff20;
+  color: white;
+  border-radius: 6px;
+  outline: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  background: #c5ff00;
+  color: #111;
+  border: 0;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form .btn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+#message {
+  color: #c5ff00;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.dashboard {
+  width: 92%;
+  max-width: 1250px;
+  margin: 35px auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 26px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card, .panel {
+  background: #1b1d18;
+  border: 1px solid #ffffff15;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.stat-card p, .muted {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  color: #c5ff00;
+  margin-top: 15px;
+  font-size: 27px;
+}
+
+.panel {
+  margin-bottom: 25px;
+  overflow-x: auto;
+}
+
+.panel h2 {
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #ffffff15;
+  font-size: 13px;
+}
+
+th {
+  color: #c5ff00;
+}
+
+.action-btn {
+  background: #c5ff00;
+  color: #111;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 3px;
+  font-weight: bold;
+}
+
+.secondary-btn {
+  background: #34372e;
+  color: white;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .auth-card {
+    padding: 25px;
+  }
+  .dashboard {
+    width: 94%;
+  }
+}

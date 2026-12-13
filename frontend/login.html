@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYMNATION Login</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="auth-card">
+  <h1>GYM<span>NATION.</span></h1>
+  <h2>Welcome Back</h2>
+  <p>Login to your account.</p>
+
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button class="btn" type="submit">LOGIN</button>
+    <p id="message"></p>
+  </form>
+
+  <p>New member? <a href="signup.html">Join GYMNATION</a></p>
+  <a href="index.html">← Back to website</a>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const message = document.getElementById("message");
+  message.textContent = "Checking account...";
+
+  try {
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.message);
+
+    localStorage.setItem("gymToken", data.token);
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+</script>
+</body>
+</html>

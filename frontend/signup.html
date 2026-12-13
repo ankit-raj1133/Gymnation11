@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join GYMNATION</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="auth-card">
+  <h1>GYM<span>NATION.</span></h1>
+  <h2>Create Your Account</h2>
+  <p>Start your fitness journey today.</p>
+
+  <form id="signupForm">
+    <input id="name" placeholder="Full Name" required>
+    <input id="email" type="email" placeholder="Email Address" required>
+    <input id="phone" type="tel" placeholder="Phone Number" required>
+    <input id="password" type="password" minlength="8" placeholder="Create Password (8+ characters)" required>
+
+    <select id="plan" required>
+      <option value="">Choose Membership</option>
+      <option value="Basic">Basic - ₹999/month</option>
+      <option value="Pro">Pro - ₹1,499/month</option>
+      <option value="Elite">Elite - ₹2,499/month</option>
+    </select>
+
+    <button class="btn" type="submit">CREATE ACCOUNT</button>
+    <p id="message"></p>
+  </form>
+
+  <p>Already registered? <a href="login.html">Login here</a></p>
+  <a href="index.html">← Back to website</a>
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const message = document.getElementById("message");
+  message.textContent = "Creating account...";
+
+  try {
+    const response = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        password: document.getElementById("password").value,
+        plan: document.getElementById("plan").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.message);
+
+    localStorage.setItem("gymToken", data.token);
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+</script>
+</body>
+</html>
